@@ -3,7 +3,6 @@ from collections.abc import Generator
 
 from app import config
 
-
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 

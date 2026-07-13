@@ -3,7 +3,6 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-
 ProjectStatus = Literal["planned", "active", "completed", "archived"]
 TaskStatus = Literal["todo", "in_progress", "blocked", "done"]
 TaskPriority = Literal["low", "medium", "high", "critical"]

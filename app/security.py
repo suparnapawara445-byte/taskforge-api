@@ -2,7 +2,7 @@ import base64
 import hashlib
 import hmac
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
@@ -46,7 +46,7 @@ def verify_password(password: str, stored_hash: str) -> bool:
 
 
 def create_access_token(user_id: int) -> str:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": str(user_id),
         "iat": now,
@@ -75,7 +75,7 @@ def decode_access_token(token: str) -> int:
         )
         user_id = int(payload.get("sub", ""))
     except (jwt.InvalidTokenError, TypeError, ValueError):
-        raise credentials_error
+        raise credentials_error from None
     return user_id
 
 

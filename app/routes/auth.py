@@ -1,9 +1,9 @@
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
-from fastapi import Depends
 
 from app.dependencies import CurrentUserDependency, DatabaseDependency
 from app.schemas import Token, UserPublic, UserRegister
@@ -25,7 +25,7 @@ def register(
     payload: UserRegister,
     db: DatabaseDependency,
 ) -> sqlite3.Row:
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     try:
         cursor = db.execute(
             """
@@ -44,7 +44,7 @@ def register(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail="Username or email already exists",
-        )
+        )from None
 
     user = db.execute(
         """
@@ -60,7 +60,7 @@ def register(
 @router.post("/token", response_model=Token)
 def login(
     db: DatabaseDependency,
-    form_data: OAuth2PasswordRequestForm = Depends(),
+    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
 ) -> Token:
     user = db.execute(
         """

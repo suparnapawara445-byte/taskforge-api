@@ -1,5 +1,5 @@
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, HTTPException, Query, Response, status
 
@@ -40,7 +40,7 @@ def create_project(
     db: DatabaseDependency,
     current_user: CurrentUserDependency,
 ) -> sqlite3.Row:
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     cursor = db.execute(
         """
         INSERT INTO projects (
@@ -140,7 +140,7 @@ def update_project(
             values.append(value.strip() if isinstance(value, str) else value)
 
     assignments.append("updated_at = ?")
-    values.append(datetime.now(timezone.utc).isoformat())
+    values.append(datetime.now(UTC).isoformat())
     values.extend([project_id, current_user["id"]])
 
     db.execute(
