@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    container_name: taskforge-api
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: change-this-before-production
+      TASKFORGE_DB_PATH: /data/taskforge.db
+    volumes:
+      - taskforge-data:/data
+    restart: unless-stopped
+
+volumes:
+  taskforge-data:
